@@ -1,0 +1,785 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 70px;
+  background: #2c3e50;
+  color: white;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: width 0.3s;
+  overflow: hidden;
+}
+
+.sidebar:hover {
+  width: 200px;
+  /* expand on hover */
+  align-items: flex-start;
+}
+
+.sidebar .logo {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.menu-btn i {
+  font-size: 20px;
+  min-width: 25px;
+  text-align: center;
+}
+
+.menu-btn span {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sidebar:hover .menu-btn span {
+  opacity: 1;
+}
+
+.menu-btn:hover,
+.menu-btn.active {
+  background: #1abc9c;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+h1 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Buttons & Inputs */
+form {
+  margin-bottom: 15px;
+}
+
+input[type="file"] {
+  margin-right: 10px;
+}
+
+button {
+  background: #2c3e50;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #16a085;
+}
+
+/* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal box */
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+  text-align: left;
+  position: relative;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: #e63946;
+}
+
+/* Heading */
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #2a9d8f;
+  font-size: 22px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+/* Details card */
+.details-card p {
+  background: #f8f9fa;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #333;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.details-card strong {
+  color: #264653;
+}
+
+/* Section Styling */
+#admissions {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Heading */
+#admissions h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+/* Form Styling */
+#admissionForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+#admissionForm input,
+#admissionForm textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.gender-group {
+  display: flex;
+  gap: 25px;
+}
+
+.gender-group input[type="radio"]+span {
+  height: 18px;
+  width: 18px;
+  background-color: #e0e6f7;
+  border-radius: 50%;
+}
+
+#admissionForm input:focus,
+#admissionForm textarea:focus {
+  border-color: #2c3e50;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+#admissionForm button {
+  grid-column: span 2;
+  padding: 12px;
+  background: #2c3e50;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#admissionForm button:hover {
+  background: green;
+}
+
+#admissionForm input,
+#admissionForm textarea {
+  text-transform: uppercase;
+  /* Sabhi letters ko capital banayega */
+}
+
+/* 🔍 Search Box */
+.search-box {
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px 0;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 250px;
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #2c3e50;
+  box-shadow: 0 0 6px rgba(60, 60, 148, 0.3);
+  outline: none;
+}
+
+/* .search-box button {
+  padding: 8px 14px;
+  border: none;
+  background: #2c3e50;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: green;
+} */
+
+/* Table Styling */
+#admissions table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#admissions thead {
+  background: #2c3e50;
+  color: white;
+}
+
+#admissions th,
+#admissions td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+#admissions tbody tr:nth-child(even) {
+  background: #f2f6ff;
+}
+
+#admissions tbody tr:hover {
+  background: #e9f2ff;
+}
+
+.pagination {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.pagination button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin: 0 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.pagination button:hover {
+  background: #388E3C;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ---------------- Form ---------------- */
+.admission-form {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px 30px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+}
+
+.admission-form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #555;
+}
+
+.admission-form input[type="text"],
+.admission-form input[type="number"],
+.admission-form input[type="tel"],
+.admission-form input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.admission-form input:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+.admission-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  background: #007BFF;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admission-form button[type="submit"]:hover {
+  background: #0056b3;
+}
+
+/* ---------------- Table ---------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+td img {
+  border-radius: 50%;
+  margin-bottom: 5px;
+  max-width: 60px;
+  height: auto;
+}
+
+tbody tr:nth-child(even) {
+  background: #f2f6ff;
+}
+
+tbody tr:hover {
+  background: #e9f2ff;
+}
+
+/* Modal Styling */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 700px;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Close Button */
+.modal .close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  transition: 0.3s;
+}
+
+.modal .close:hover {
+  color: red;
+}
+
+/* Header */
+.school-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.school-header .school-logo {
+  width: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.school-header h2 {
+  margin: 5px 0;
+  font-size: 26px;
+  color: #2c3e50;
+}
+
+.school-header p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Admission Content */
+.admission-content {
+  margin: 20px 0;
+}
+
+.admission-content p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.admission-content .photos img {
+  width: 100px;
+  height: 100px;
+  margin: 5px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  font-weight: bold;
+}
+
+.footer .signature,
+.footer .stamp {
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+/* Print Button */
+.print-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #2c3e50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.print-btn:hover {
+  background: green;
+}
+
+/* Print Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printArea,
+  #printArea * {
+    visibility: visible;
+  }
+
+  #printArea {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .close,
+  .print-btn {
+    display: none;
+  }
+}
+
+#teacherFormContainer {
+  margin-top: 15px;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#teacherForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#teacherForm input,
+#teacherForm button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#teacherForm button[type="submit"] {
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+}
+
+#teacherForm button[type="button"] {
+  background: #e5e7eb;
+  border: none;
+}
+
+.teacher-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #fff;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.teacher-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.teacher-card h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.teacher-card button {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.teacher-card button:hover {
+  background: #c0392b;
+}
+
+/* Animation */
+/* @keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+
+/* Modal Background */
+#editModal {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Modal Content */
+#editModal .modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* Heading */
+#editModal h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 22px;
+}
+
+/* Close Button */
+#editModal .close {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+
+#editModal .close:hover {
+  color: #e74c3c;
+}
+
+/* Labels */
+#editModal label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* Inputs */
+#editModal input,
+#editModal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+#editModal input:focus,
+#editModal textarea:focus {
+  border: 1px solid #3498db;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.3);
+}
+
+/* Button */
+#editModal button {
+  width: 100%;
+  background: #3498db;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+#editModal button:hover {
+  background: #2980b9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
